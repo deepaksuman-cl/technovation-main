@@ -74,6 +74,35 @@ function getTrackDescription(track: string) {
   return desc[track] || "Innovation track";
 }
 
+function emailMatchesCoordinator(name: string, email: string) {
+  const normalizedName = name.toLowerCase().replace(/\b(dr|mr|ms|mrs|miss)\.?\s*/g, "").replace(/[^a-z0-9]/g, "");
+  const emailParts = email.split("@")[0].toLowerCase().split(/[._-]+/).filter(Boolean);
+  return emailParts.length > 0 && emailParts.every(part => normalizedName.includes(part));
+}
+
+function CoordinatorContactList({ event, names, emails }: { event: (typeof events)[number]; names: string[]; emails: string[] }) {
+  const remainingEmails = new Set(emails);
+  const contacts = names.map(name => {
+    const explicitEmail = event.coordinatorEmailsByName?.[name];
+    const matchingEmail = explicitEmail || emails.find(email => remainingEmails.has(email) && emailMatchesCoordinator(name, email)) || (names.length === 1 ? emails.find(email => remainingEmails.has(email)) : undefined);
+    if (matchingEmail) remainingEmails.delete(matchingEmail);
+    return { name, phone: event.coordinatorPhones?.[name], email: matchingEmail };
+  });
+  const sharedEmails = [...remainingEmails];
+
+  return <div className="wf-coordinator-contact-list">
+    {contacts.map(person => <div className="wf-coordinator-contact" key={person.name}>
+      <b className="wf-coordinator-contact-name">{person.name}</b>
+      {person.phone && <a className="wf-coordinator-contact-detail" href={`tel:${person.phone.replace(/[^+\d]/g, "")}`}><span>PHONE</span>{person.phone}</a>}
+      {person.email && <a className="wf-coordinator-contact-detail" href={`mailto:${person.email}`}><span>EMAIL</span>{person.email}</a>}
+    </div>)}
+    {sharedEmails.map(email => <div className="wf-coordinator-contact" key={email}>
+      <b className="wf-coordinator-contact-name">Shared event contact</b>
+      <a className="wf-coordinator-contact-detail" href={`mailto:${email}`}><span>EMAIL</span>{email}</a>
+    </div>)}
+  </div>;
+}
+
 export function generateStaticParams() {
   return events.map(event => ({ slug: eventSlug(event.title) }));
 }
@@ -111,8 +140,7 @@ export default function EventDetailPage({ params }: { params: { slug: string } }
         {event.rules && event.rules.length > 0 && <ul className="wf-guideline-list">{event.rules.map((rule, idx) => <li key={idx}>{rule}</li>)}</ul>}
       </div> : <p>Rules and eligibility details will be announced by the event coordinator.</p>}</details>
       <details className="wf-accordion"><summary>Coordinator <span>＋</span></summary><div className="wf-guideline-body">
-        <p>{event.coordinator ? `Faculty coordinator: ${event.coordinator}.` : "Coordinator details will be announced soon."}</p>
-        {coordinatorEmails.length > 0 && <div className="wf-email-row">{coordinatorEmails.map(email => <a key={email} className="wf-email-link" href={`mailto:${email}`}>{email}</a>)}</div>}
+        {coordinatorNames.length > 0 ? <CoordinatorContactList event={event} names={coordinatorNames} emails={coordinatorEmails} /> : <p>Coordinator details will be announced soon.</p>}
       </div></details>
       {event.tracks && event.tracks.length > 0 && (
         <details className="wf-accordion open"><summary>Tracks <span>−</span></summary>
@@ -128,7 +156,7 @@ export default function EventDetailPage({ params }: { params: { slug: string } }
         </details>
       )}
       <a className="wf-primary-button" href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">Register <span>↗</span></a>
-    </section><aside className="wf-detail-aside"><Eyebrow>AT A GLANCE</Eyebrow><h2>{event.title}</h2><p>{[event.category, event.level, event.mode].filter(Boolean).join(" · ")}</p>{event.teamSize && <div className="wf-coordinator"><span>TEAM SIZE</span><b>{event.teamSize}</b></div>}{event.coordinator && <div className="wf-coordinator"><span>FACULTY COORDINATOR</span>{event.coordinatorPhones ? <div className="wf-coordinator-phones">{coordinatorNames.map(name => <div key={name}><b>{name}</b>{event.coordinatorPhones?.[name] && <a href={`tel:${event.coordinatorPhones[name]}`}>{event.coordinatorPhones[name]}</a>}</div>)}</div> : <b>{event.coordinator}</b>}{coordinatorEmails.length > 0 && <div className="wf-email-row">{coordinatorEmails.map(email => <a key={email} className="wf-email-link" href={`mailto:${email}`}>{email}</a>)}</div>}</div>}{event.studentCoordinators?.length ? <div className="wf-coordinator"><span>STUDENT COORDINATOR</span><div className="wf-coordinator-phones">{event.studentCoordinators.map(person => <div key={person.name}><b>{person.name}</b><a href={`tel:${person.phone}`}>{person.phone}</a></div>)}</div></div> : null}{prizeItems.length > 0 && <div className="wf-prize-box"><span>PRIZES & AWARDS</span><div className="wf-prize-pills">{prizeItems.map((item, idx) => <b key={idx}>{item}</b>)}</div></div>}<p className="wf-data-note">Only details included in the current event plan are shown. Other information will appear when confirmed.</p></aside></div>
+    </section><aside className="wf-detail-aside"><Eyebrow>AT A GLANCE</Eyebrow><h2>{event.title}</h2><p>{[event.category, event.level, event.mode].filter(Boolean).join(" · ")}</p>{event.teamSize && <div className="wf-coordinator"><span>TEAM SIZE</span><b>{event.teamSize}</b></div>}{event.coordinator && <div className="wf-coordinator"><span>FACULTY COORDINATOR</span><CoordinatorContactList event={event} names={coordinatorNames} emails={coordinatorEmails} /></div>}{event.studentCoordinators?.length ? <div className="wf-coordinator"><span>STUDENT COORDINATOR</span><div className="wf-coordinator-phones">{event.studentCoordinators.map(person => <div key={person.name}><b>{person.name}</b><a href={`tel:${person.phone}`}>{person.phone}</a></div>)}</div></div> : null}{prizeItems.length > 0 && <div className="wf-prize-box"><span>PRIZES & AWARDS</span><div className="wf-prize-pills">{prizeItems.map((item, idx) => <b key={idx}>{item}</b>)}</div></div>}<p className="wf-data-note">Only details included in the current event plan are shown. Other information will appear when confirmed.</p></aside></div>
     {related.length > 0 && <section className="wf-related"><Eyebrow>MORE IN {event.category.toUpperCase()}</Eyebrow><div className="wf-event-grid">{related.map(item => <Link key={item.title} className="wf-event-card" href={`/events/${eventSlug(item.title)}`}><span className="wf-card-index">{item.category}</span><h3>{item.title}</h3><p>{item.summary || "Details to be announced."}</p><span className="wf-card-link">EXPLORE EVENT <b>↗</b></span></Link>)}</div></section>}
   </main></WireframeShell>;
 }

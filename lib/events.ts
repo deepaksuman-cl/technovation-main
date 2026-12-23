@@ -42,6 +42,7 @@ export type EventItem = {
   coordinator?: string;
   coordinatorEmail?: string;
   coordinatorPhones?: Record<string, string>;
+  coordinatorEmailsByName?: Record<string, string>;
   studentCoordinators?: { name: string; phone: string }[];
   level?: string;
   mode?: string;
@@ -98,9 +99,18 @@ export const events: EventItem[] = [
     title: "Project Expo",
     category: "Technical Events",
     summary: "Two-day national working-model and software project exhibition showcasing AI, IoT, embedded systems, and non-IoT hardware innovations.",
-    coordinator: "Dr. Awanit Kumar; Dr. Rohit Maheshwari; Dr. Akshay Joshi",
-    coordinatorPhones: { "Dr. Awanit Kumar": "8955602345" },
-    coordinatorEmail: "awanit.kumar@cpur.edu.in",
+    coordinator: "Dr. Awanit Kumar; Dr. Rohit Maheshwari; Dr. Akshay Joshi; Dr. Manish Kumar; Dr. Shally Singh; Dr. Pratima Rawal; Dr. Deepak Gautam; Mr. Ashwini Patwa; Ms. Tanvi Thakur; Dr. Gunnjeet Kaur",
+    coordinatorPhones: {
+      "Dr. Awanit Kumar": "8955602345",
+      "Dr. Rohit Maheshwari": "8209340477",
+      "Dr. Akshay Joshi": "+91 96850 48169",
+      "Dr. Manish Kumar": "+91 82997 49843",
+    },
+    coordinatorEmail: "rohit.maheshwari@cpur.edu.in; awanit.kumar@cpur.edu.in",
+    coordinatorEmailsByName: {
+      "Dr. Rohit Maheshwari": "rohit.maheshwari@cpur.edu.in",
+      "Dr. Awanit Kumar": "awanit.kumar@cpur.edu.in",
+    },
     level: "National",
     mode: "Offline",
     date: "7 January 2027",
@@ -434,7 +444,7 @@ export const events: EventItem[] = [
       { name: "Vaibhav Singhal", phone: "6350520179" },
       { name: "Mahaveer Dhakad", phone: "9828652740" },
     ],
-    coordinatorEmail: "megha.gandhi@cpur.edu.in",
+    coordinatorEmail: "megha.gandhi@cpur.edu.in; kashish.tiwari@cpur.edu.in",
     level: "Intra-university & School",
     mode: "Online (BGMI custom room, played on campus)",
     date: "9 January 2027",
@@ -599,7 +609,7 @@ export const events: EventItem[] = [
       { name: "Hridyansh Sain", phone: "9521155917" },
       { name: "Gurveer Kaur", phone: "6376196484" },
     ],
-    coordinatorEmail: "pushpendra.yaduvanshi@cpur.edu.in",
+    coordinatorEmail: "pushpendra.yaduvanshi@cpur.edu.in; kavita.meena@cpur.edu.in",
     level: "Open (all universities & colleges)",
     mode: "Offline",
     date: "7–8 January 2027",
@@ -626,7 +636,7 @@ export const events: EventItem[] = [
     coordinator: "Mr. Harsh Tripathi; Mr. Chetan Patwa",
     coordinatorPhones: { "Mr. Harsh Tripathi": "9046432410", "Mr. Chetan Patwa": "8109611724" },
     studentCoordinators: [{ name: "Siddharth", phone: "9461105546" }],
-    coordinatorEmail: "harsh.tripathi@cpur.edu.in",
+    coordinatorEmail: "harsh.tripathi@cpur.edu.in; chetan.patwa@cpur.edu.in",
     level: "International",
     mode: "Online",
     date: "7–8 January 2027",
@@ -654,7 +664,7 @@ export const events: EventItem[] = [
     coordinator: "Ms. Prachi Jain; Ms. Ayushi Sharma",
     coordinatorPhones: { "Ms. Prachi Jain": "8602286056", "Ms. Ayushi Sharma": "9587913465" },
     studentCoordinators: [{ name: "Bhavika", phone: "8000105998" }],
-    coordinatorEmail: "prachi.jain@cpur.edu.in",
+    coordinatorEmail: "prachi.jain@cpur.edu.in; ayushi.sharma@cpur.edu.in",
     level: "National",
     mode: "Offline",
     date: "7–8 January 2027",

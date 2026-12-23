@@ -937,6 +937,20 @@ html.planet-journey{scroll-snap-type:y mandatory;}
 }
 .wf-event-page .wf-detail-aside>p {color:#a6b6ce}
 .wf-event-page .wf-coordinator {border-color:rgba(111,148,198,.18)}
+
+.wf-coordinator-contact-list{display:grid;gap:8px;width:100%}
+.wf-coordinator-contact{display:grid;gap:7px;padding:11px 12px;border:1px solid rgba(111,148,198,.2);border-radius:7px;background:rgba(10,16,27,.44)}
+.wf-coordinator-contact-name{color:#dce7f7;font:500 11px 'DM Sans';line-height:1.45}
+.wf-coordinator-contact-detail{display:flex;align-items:flex-start;gap:9px;min-width:0;color:#a9cdfa;text-decoration:none;font:10px 'DM Mono';line-height:1.5;overflow-wrap:anywhere;transition:color .18s,text-shadow .18s}
+.wf-coordinator-contact-detail span{flex:0 0 34px;color:#7189a8;font-size:8px;letter-spacing:.1em}
+.wf-coordinator-contact-detail:hover{color:#e4f0ff;text-shadow:0 0 10px rgba(140,188,255,.42)}
+.wf-coordinator .wf-coordinator-contact-name{color:#d5e2f5;font:500 10px 'DM Mono';font-weight:400}
+.wf-coordinator .wf-coordinator-contact-detail{font-size:9px}
+
+@media(max-width:700px){
+  .wf-coordinator-contact{padding:10px}
+  .wf-coordinator-contact-detail{font-size:9px}
+}
 .wf-event-page .wf-primary-button {
   border-color:rgba(119,171,232,.68);
   background:linear-gradient(135deg,rgba(49,91,145,.36),rgba(10,19,34,.92));
