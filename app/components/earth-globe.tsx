@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { withBasePath } from "../../lib/base-path";
 
 // Orthographic 2D projection of the NASA Blue Marble base map.
 export default function EarthGlobe() {
@@ -52,10 +51,10 @@ export default function EarthGlobe() {
       target.putImageData(image, 0, 0);
     };
     map.onerror = () => { if (!cancelled) setFailed(true); };
-    map.src = withBasePath("/planet-textures/earth-map.jpg");
+    map.src = "/planet-textures/earth-map.jpg";
     return () => { cancelled = true; };
   }, []);
   return failed
-    ? <img className="planet-globe" src={withBasePath("/planet-textures/earth.png")} alt="" width={1400} height={1400} />
+    ? <img className="planet-globe" src="/planet-textures/earth.png" alt="" width={1400} height={1400} />
     : <canvas ref={canvas} className="planet-globe" aria-hidden="true" />;
 }
