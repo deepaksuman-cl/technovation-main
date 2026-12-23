@@ -1,13 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { eventCategories, eventSlug, events, EventCategory } from "../../lib/events";
 
-export default function EventsBrowser({ initialCategory }: { initialCategory?: string }) {
-  const [category, setCategory] = useState<EventCategory | "All">(() => eventCategories.some(item => item.name === initialCategory) ? initialCategory as EventCategory : "Technical Events");
+export default function EventsBrowser() {
+  const searchParams = useSearchParams();
+  const urlCategory = searchParams.get("category");
+  const [category, setCategory] = useState<EventCategory | "All">("Technical Events");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("category");
+
+  useEffect(() => {
+    if (urlCategory && eventCategories.some(item => item.name === urlCategory)) {
+      setCategory(urlCategory as EventCategory);
+    }
+  }, [urlCategory]);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const matches = events.filter(event => (category === "All" || event.category === category) && (!q || `${event.title} ${event.category} ${event.summary ?? ""} ${event.coordinator ?? ""}`.toLowerCase().includes(q)));
