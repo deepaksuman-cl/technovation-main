@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { withBasePath } from "../../lib/base-path";
 import { drawMercury } from "./mercury-scene";
 import EarthGlobe from "./earth-globe";
 
@@ -67,7 +68,7 @@ export default function PlanetScene({ planet, active, count, destinations, onNav
       {planet.id === "saturn" && <svg className="planet-ring-back" viewBox="0 0 300 300">
         {[0, 1, 2, 3, 4, 5].map(i => <ellipse key={i} cx="150" cy="150" rx={143 - i * 2} ry={42 - i * 2} transform="rotate(-24 150 150)" fill="none" stroke="currentColor" strokeWidth="1.5" opacity={.4 + i * .06} />)}
       </svg>}
-      {planet.id === "earth" ? <EarthGlobe /> : planet.id === "mercury" ? <canvas ref={globe} className="planet-globe" /> : <img className="planet-globe" src={"/planet-textures/" + planet.id + ".png"} alt="" width={1400} height={1400} draggable={false} />}
+      {planet.id === "earth" ? <EarthGlobe /> : planet.id === "mercury" ? <canvas ref={globe} className="planet-globe" /> : <img className="planet-globe" src={withBasePath("/planet-textures/" + planet.id + ".png")} alt="" width={1400} height={1400} draggable={false} />}
       {planet.id === "saturn" && <svg className="planet-ring-front" viewBox="0 0 300 300">
         {[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={"M " + (150 - 143 + i * 2) + " 150 A " + (143 - i * 2) + " " + (42 - i * 2) + " 0 0 0 " + (150 + 143 - i * 2) + " 150"} transform="rotate(-24 150 150)" fill="none" stroke="currentColor" strokeWidth="1.5" opacity={.4 + i * .06} />)}
       </svg>}

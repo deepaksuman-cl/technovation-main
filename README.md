@@ -71,4 +71,4 @@ Next.js 14, React 18, TypeScript, and CSS.
 
 ## Design credits
 
-Kanak, Rishi, Shivansh, Jatin, and Milind.
+Kanak, Rishi, Shivansh, and Jatin.

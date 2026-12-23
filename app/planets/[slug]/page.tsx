@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { withBasePath } from "../../../lib/base-path";
 import { eventSlug, eventsForCategory, findPlanet, planetDestinations } from "../../../lib/events";
 import PlanetMobileArtwork from "../../components/planet-mobile-artwork";
 import { Eyebrow, WireframeShell } from "../../components/wireframe-shell";
@@ -22,7 +23,7 @@ export default function PlanetCategoryPage({ params }: { params: { slug: string 
 
   return <WireframeShell><main className="planet-world-page">
     <section className={`planet-world-hero planet-world-${planet.id}`}>
-      {planet.landscape && <Image className="planet-world-image" src={planet.landscape} alt={planet.landscapeAlt ?? `${planet.name} surface`} fill priority sizes="100vw" />}
+      {planet.landscape && <Image className="planet-world-image" src={withBasePath(planet.landscape)} alt={planet.landscapeAlt ?? `${planet.name} surface`} fill priority sizes="100vw" />}
       <div className="planet-world-shade" />
       <Link className="planet-world-back" href="/">← RETURN TO THE SOLAR SYSTEM</Link>
       <div className="planet-world-title"><Eyebrow>PLANET {planet.number} / 08 · {planet.category}</Eyebrow><h1>{planet.name}</h1><p>{planet.intro}</p><a className="planet-world-jump" href="#planet-events">{planet.category.toUpperCase()} <span>↓</span></a></div>

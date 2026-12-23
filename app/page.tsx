@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import PlanetScene from "./components/planet-scene";
-
+import { withBasePath } from "../lib/base-path";
 import { EventCategory, events } from "../lib/events";
 
 type PlanetData = {
@@ -176,7 +176,7 @@ export default function Home() {
       )}
       <div className="journey-scenes">
         <section className="planet-chapter homepage-chapter" aria-label="TECHNOVATION home">
-          {selected === "sun" && <iframe ref={homeFrame} title="TECHNOVATION solar system homepage" src="/technovation-background/index.html" />}
+          {selected === "sun" && <iframe ref={homeFrame} title="TECHNOVATION solar system homepage" src={withBasePath("/technovation-background/index.html")} />}
         </section>
         {planets.map(planet =>
           <section className="planet-chapter" key={planet.id} aria-hidden="true" />

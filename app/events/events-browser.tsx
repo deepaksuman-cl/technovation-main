@@ -1,13 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { eventArtwork, eventCategories, eventSlug, events, EventCategory } from "../../lib/events";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { eventCategories, eventSlug, events, EventCategory } from "../../lib/events";
 
-export default function EventsBrowser({ initialCategory }: { initialCategory?: string }) {
-  const [category, setCategory] = useState<EventCategory | "All">(() => eventCategories.some(item => item.name === initialCategory) ? initialCategory as EventCategory : "Technical Events");
+export default function EventsBrowser() {
+  const searchParams = useSearchParams();
+  const urlCategory = searchParams.get("category");
+  const [category, setCategory] = useState<EventCategory | "All">("Technical Events");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("category");
+
+  useEffect(() => {
+    if (urlCategory && eventCategories.some(item => item.name === urlCategory)) {
+      setCategory(urlCategory as EventCategory);
+    }
+  }, [urlCategory]);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const matches = events.filter(event => (category === "All" || event.category === category) && (!q || `${event.title} ${event.category} ${event.summary ?? ""} ${event.coordinator ?? ""}`.toLowerCase().includes(q)));
@@ -28,16 +37,12 @@ export default function EventsBrowser({ initialCategory }: { initialCategory?: s
     {filtered.length ? <div className="wf-event-grid">{filtered.map((event, index) => {
       const slug = eventSlug(event.title);
       const href = `/events/${slug}`;
-      const artwork = eventArtwork[event.title];
-      return <Link href={href} className={`wf-event-card${artwork ? " has-art" : ""}`} key={slug}>
-        {artwork && <img className="wf-card-art" src={artwork} alt="" aria-hidden="true" />}
-        <div className="wf-card-copy">
-          <span className="wf-card-index">{String(index + 1).padStart(2, "0")} <i>·</i> {event.category}</span>
-          <h3>{event.title}</h3>
-          <p>{event.summary || "Event details will be announced soon."}</p>
-          {event.coordinator && <span className="wf-card-coordinator">COORDINATOR · {event.coordinator}</span>}
-          <span className="wf-card-link">EXPLORE EVENT <b>↗</b></span>
-        </div>
+      return <Link href={href} className="wf-event-card" key={slug}>
+        <span className="wf-card-index">{String(index + 1).padStart(2, "0")} <i>·</i> {event.category}</span>
+        <h3>{event.title}</h3>
+        <p>{event.summary || "Event details will be announced soon."}</p>
+        {event.coordinator && <span className="wf-card-coordinator">COORDINATOR · {event.coordinator}</span>}
+        <span className="wf-card-link">EXPLORE EVENT <b>↗</b></span>
       </Link>;
     })}</div> : <div className="wf-empty-state"><span>NO MATCHES</span><h2>No events found</h2><p>Try another keyword or clear the selected category.</p><button className="wf-text-button" onClick={() => { setQuery(""); setCategory("All"); }}>Clear filters ↗</button></div>}
   </section>;
