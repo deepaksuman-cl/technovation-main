@@ -118,7 +118,7 @@ export default function EventDetailPage({ params }: { params: { slug: string } }
   const related = events.filter(item => item.category === event.category && item.title !== event.title).slice(0, 3);
   const artwork = eventArtwork[event.title];
   const schedule = [event.date, event.time, event.venue].filter(Boolean).join(" · ") || "To be announced";
-  const fees = [event.individualFee && `Individual: ${event.individualFee}`, event.teamFee && `Team: ${event.teamFee}`].filter(Boolean).join(" · ") || "To be announced";
+  const fees = [event.individualFee, event.teamFee].filter(Boolean).join(" · ") || "To be announced";
   const prizeItems = event.prizes ? event.prizes.split(" · ").map(item => item.trim()).filter(Boolean) : [];
   const coordinatorEmails = event.coordinatorEmail ? event.coordinatorEmail.split(";").map(e => e.trim()).filter(Boolean) : [];
   const coordinatorNames = event.coordinator ? event.coordinator.split(/\s*;\s*|\s+&\s+/).map(name => name.trim()).filter(Boolean) : [];

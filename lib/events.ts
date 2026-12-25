@@ -258,7 +258,7 @@ export const events: EventItem[] = [
     venue: "Ground Floor Open Area",
     teamSize: "1–5 members per team",
     eligibility: "School, UG & PG students across India",
-    teamFee: "₹500",
+    teamFee: "No fees",
     prizes: "Exhibition only · Certificates for all",
     rounds: "Registration & setup, formal inauguration, exhibition display & visitor interaction, and interactive space learning activities.",
     rules: [
