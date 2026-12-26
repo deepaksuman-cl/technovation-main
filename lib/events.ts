@@ -648,7 +648,7 @@ export const events: EventItem[] = [
     eligibility: "Law students (LL.B. & LL.M. pursuing)",
     individualFee: "₹300",
     teamFee: "₹500 · Overseas ₹1,000",
-    prizes: "Winner ₹3,000 · 1st Runner-up ₹2,000 · 2nd Runner-up ₹1,000 · Top 10 published in CPU International Journal",
+    prizes: "Winner ₹3,000 · 1st Runner-up ₹2,000 · 2nd Runner-up ₹1,500 · Top 10 published in CPU International Journal",
     rounds: "Single-round online draft submission evaluated by legal practitioners.",
     rules: [
       "Open to law students (LL.B. and pursuing LL.M.) participating individually or in teams of up to 2 members.",
