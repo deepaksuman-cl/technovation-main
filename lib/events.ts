@@ -69,8 +69,8 @@ export const eventArtwork: Record<string, string> = {
   "Workshop on Innovative Techniques of Arts: Clay Art Competition (“Art of Expression Workshop” with Exhibition-cum-Sale)": "/images/event-artwork/art-of-expression.svg",
   "Capture the Flag (Cyber Security & Blockchain)": "/images/event-artwork/capture-the-flag.svg",
   "E-Sports Tournament": "/images/event-artwork/e-sports-tournament.svg",
-  "Global Mathematics Challenge": "/images/event-artwork/global-mathematics-challenge.svg",
-  "Science Quiz": "/images/event-artwork/science-quiz.svg",
+  "National Mathematics Quiz (Online)": "/images/event-artwork/global-mathematics-challenge.svg",
+  "National Biology Quiz (Online)": "/images/event-artwork/science-quiz.svg",
   "Pitch Perfect 2027": "/images/event-artwork/pitch-perfect-2027.svg",
   "Hands-on Work Expo – Sports Taping & Cupping": "/images/event-artwork/hands-on-work-expo.svg",
   "Space Tech Exhibition": "/images/event-artwork/space-tech-exhibition.svg",
@@ -496,7 +496,7 @@ export const events: EventItem[] = [
   },
 
   {
-    title: "Global Mathematics Challenge",
+    title: "National Mathematics Quiz (Online)",
     category: "Academic Events",
     summary: "Mathematics festival featuring a multi-round math quiz, Real-World Mathathon modeling challenge, and Innovation Expo.",
     coordinator: "Dr. Hemlata Saxena",
@@ -521,7 +521,7 @@ export const events: EventItem[] = [
     judgingCriteria: "Mathematical Accuracy (25%), Innovation & Creativity (25%), Practical Applicability (20%), Problem-Solving (15%), Presentation (15%).",
   },
   {
-    title: "Science Quiz",
+    title: "National Biology Quiz (Online)",
     category: "Academic Events",
     summary: "Free, open-to-all national online science quiz across Physics, Chemistry, Biology, Indian scientists, and current science & technology with a live buzzer finale.",
     coordinator: "Dr. Bhavna Mehla",
