@@ -289,6 +289,7 @@ export const events: EventItem[] = [
     prizes: "1st ₹3,100 · 2nd ₹2,100 · 3rd ₹1,100",
     rounds: "Pre-event & During-event reel challenge (launched 1 week prior) · Screening & judging of top shortlisted reels.",
     rules: [
+      "Each team must consist of exactly 2 members.",
       "Reel duration must be 30 to 40 seconds in vertical 9:16 aspect ratio.",
       "Single Open Category for all participants (no separate Junior/Senior split).",
       "Released as Pre-event and During-event challenge; all footage must adhere to university decorum.",
