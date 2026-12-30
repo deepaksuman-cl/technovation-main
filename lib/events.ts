@@ -283,7 +283,7 @@ export const events: EventItem[] = [
     date: "7–9 January 2027",
     time: "9:00 AM–4:00 PM",
     venue: "Room 211",
-    teamSize: "Individual or team of 2 members",
+
     eligibility: "Open Category (School, College & University students)",
     individualFee: "₹200 per team",
     prizes: "1st ₹3,100 · 2nd ₹2,100 · 3rd ₹1,100",
